@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paris Team Hibiscus | Cleaning, Interior Decorating &amp; In-Home Meal Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       BRAND PALETTE (FROM BUSINESS CARD)
+       ========================================================================== */
+    :root {
+      --navy: #0A1A44;
+      --navy-deep: #06102B;
+      --hibiscus-red: #E31B23;
+      --red-hover: #B81219;
+      --sky-blue: #0082D6;
+      --sky-soft: #F0F8FE;
+      --sky-border: rgba(0, 130, 214, 0.22);
+      --white: #FFFFFF;
+      --surface: #F8FAFC;
+      --ink: #162038;
+      --muted: #526077;
+      --line: rgba(10, 26, 68, 0.09);
+      --shadow-xs: 0 2px 10px rgba(10, 26, 68, 0.04);
+      --shadow-sm: 0 8px 24px rgba(10, 26, 68, 0.07);
+      --shadow-md: 0 20px 44px rgba(10, 26, 68, 0.11);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 40px);
+    }
+
+    /* ==========================================================================
+       1. LOCKED STICKY HEADER (EIFFEL LOGO + BUSINESS CARD ROOF & WINDOW)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.3s var(--ease);
+    }
+
+    .site-header::after {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--hibiscus-red) 50%, var(--sky-blue) 100%);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid var(--sky-border);
+      padding: 4px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-identity {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Locked Business Card Roof & Window Crest integrated into Brand Header */
+    .locked-roof-crest {
+      width: 96px;
+      height: auto;
+      margin-bottom: 1px;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-title .script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin-right: 4px;
+      color: var(--navy);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-menu a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-menu a:not(.nav-btn)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--hibiscus-red);
+      transition: width 0.3s var(--ease);
+    }
+
+    .nav-menu a:not(.nav-btn):hover {
+      color: var(--hibiscus-red);
+    }
+
+    .nav-menu a:not(.nav-btn):hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-phone {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .nav-phone:hover {
+      color: var(--sky-blue);
+    }
+
+    .nav-btn {
+      background: var(--hibiscus-red);
+      color: var(--white) !important;
+      padding: 11px 22px !important;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(227, 27, 35, 0.24);
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: var(--red-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 1.3rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       2. STREAMLINED LUXURY HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: clamp(56px, 8vw, 96px) 0;
+      background: linear-gradient(180deg, var(--sky-soft) 0%, var(--white) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(36px, 6vw, 72px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--sky-blue);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--hibiscus-red);
+    }
+
+    .hero-motto {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 3.8vw, 2.75rem);
+      color: var(--hibiscus-red);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.06;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary {
+      background: var(--hibiscus-red);
+      color: var(--white);
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      box-shadow: 0 10px 24px rgba(227, 27, 35, 0.26);
+      transition: all 0.3s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid var(--navy);
+      transition: all 0.3s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar-item span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--sky-blue);
+      margin-bottom: 2px;
+    }
+
+    .pillar-item strong {
+      font-size: 0.92rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .hero-showcase {
+      position: relative;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--sky-border);
+      background: var(--white);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+    }
+
+    .hero-caption-card {
+      position: absolute;
+      bottom: -20px;
+      left: 24px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--hibiscus-red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-caption-card strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      display: block;
+    }
+
+    .hero-caption-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       3. INTERACTIVE SERVICES EXPLORER (CLEAN TABBED UX)
+       ========================================================================== */
+    .section {
+      padding: clamp(72px, 9vw, 112px) 0;
+    }
+
+    .section-top {
+      max-width: 680px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .service-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .service-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      color: var(--navy);
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.25s var(--ease);
+    }
+
+    .service-tab:hover {
+      border-color: var(--sky-blue);
+    }
+
+    .service-tab.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-panel {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      grid-template-columns: 1fr 1fr;
+      animation: fadePanel 0.35s var(--ease);
+    }
+
+    .service-panel.active {
+      display: grid;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .service-panel-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+    }
+
+    .service-panel-body {
+      padding: clamp(30px, 5vw, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .service-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--hibiscus-red);
+      margin-bottom: 10px;
+    }
+
+    .service-panel-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .service-panel-body p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .clean-checklist {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .clean-checklist li {
+      padding-left: 26px;
+      position: relative;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .clean-checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--sky-blue);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       4. ABOUT & PHILOSOPHY (UNIFIED EDITORIAL SECTION)
+       ========================================================================== */
+    .philosophy-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(36px, 6vw, 68px);
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .card-frame {
+      background: var(--white);
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--sky-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-frame img {
+      border-radius: var(--radius-sm);
+      width: 100%;
+    }
+
+    .card-frame-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .about-copy h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      color: var(--navy);
+      line-height: 1.18;
+      margin-bottom: 16px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .mv-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .mv-box {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 34px 32px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--sky-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mv-box.mission {
+      border-top-color: var(--hibiscus-red);
+    }
+
+    .mv-box h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .mv-box p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.75;
+    }
+
+    /* ==========================================================================
+       5. CURATED PORTFOLIO GALLERY
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--sky-soft);
+      color: var(--navy);
+      border-color: var(--sky-blue);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .portfolio-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .portfolio-meta {
+      padding: 16px 20px;
+    }
+
+    .portfolio-meta span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--hibiscus-red);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .portfolio-meta h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(6, 16, 43, 0.9);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      max-width: 880px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lightbox-dialog img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: var(--navy-deep);
+    }
+
+    .lightbox-bar {
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lightbox-close {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       6. STREAMLINED CONTACT & BOOKING SECTION
+       ========================================================================== */
+    .contact-section {
+      background: linear-gradient(180deg, var(--sky-soft) 0%, var(--white) 100%);
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-aside {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: clamp(30px, 4vw, 44px);
+      box-shadow: var(--shadow-md);
+      border-bottom: 5px solid var(--hibiscus-red);
+    }
+
+    .contact-aside h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-aside p {
+      color: #CBD5E1;
+      font-size: 0.94rem;
+      margin-bottom: 28px;
+    }
+
+    .direct-links {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .direct-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.25s ease;
+    }
+
+    .direct-link:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .direct-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--hibiscus-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .direct-link small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #93C5FD;
+    }
+
+    .direct-link strong {
+      font-size: 0.98rem;
+      color: var(--white);
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      list-style: none;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .cities-grid li {
+      font-size: 0.9rem;
+      color: #E2E8F0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cities-grid li::before {
+      content: '•';
+      color: var(--sky-blue);
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .booking-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: clamp(30px, 4vw, 44px);
+      border: 1px solid var(--sky-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .booking-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .booking-card > p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .service-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .service-chip-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      color: var(--navy);
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .service-chip-btn.selected {
+      background: var(--sky-soft);
+      border-color: var(--sky-blue);
+      color: var(--sky-blue);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #D8E1EC;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--sky-blue);
+      box-shadow: 0 0 0 4px rgba(0, 130, 214, 0.12);
+    }
+
+    textarea.input {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #ECFDF5;
+      border: 1px solid #10B981;
+      color: #065F46;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       7. MINIMAL LUXURY FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 48px 0 28px;
+      border-top: 4px solid var(--hibiscus-red);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: #93C5FD;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+
+    .footer-nav a:hover {
+      color: var(--white);
+    }
+
+    .footer-copy {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-phone {
+        display: none;
+      }
+
+      .hero-layout,
+      .about-split,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-frame img {
+        height: 380px;
+      }
+
+      .service-panel.active {
+        grid-template-columns: 1fr;
+      }
+
+      .service-panel-media img {
+        min-height: 280px;
+        max-height: 340px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-bar {
+        height: 74px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 2px solid var(--sky-blue);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-menu li {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-btn {
+        display: block;
+        width: 100%;
+      }
+
+      .hero-pillars,
+      .mv-row,
+      .form-grid,
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-caption-card {
+        position: static;
+        margin-top: 14px;
+      }
+
+      .hero-frame img {
+        height: 270px;
+      }
+
+      .hero-cta-group .btn-primary,
+      .hero-cta-group .btn-outline {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOCKED HEADER WITH EIFFEL LOGO & BUSINESS CARD HOUSE ROOF + WINDOW -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand-lockup" aria-label="Paris Team Hibiscus Home">
+       
+        <div class="brand-identity">
+          <!-- Locked House Roof & 4-Pane Window from Business Card -->
+          <svg class="locked-roof-crest" viewBox="0 0 220 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M44 48 L112 10 L180 48 L170 50 L112 19 L54 50 Z" fill="#0A1A44"/>
+            <rect x="99" y="29" width="10" height="9" rx="1" fill="#0A1A44"/>
+            <rect x="112" y="29" width="10" height="9" rx="1" fill="#0A1A44"/>
+            <rect x="99" y="41" width="10" height="9" rx="1" fill="#0A1A44"/>
+            <rect x="112" y="41" width="10" height="9" rx="1" fill="#0A1A44"/>
+            <path d="M18 62 Q108 38 198 60 Q108 47 18 62 Z" fill="#E31B23"/>
+            <path d="M26 70 Q112 48 194 68 Q112 56 26 70 Z" fill="#0082D6"/>
+          </svg>
+          <span class="brand-title"><span class="script">Paris</span>Team Hibiscus</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About &amp; Vision</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#contact" class="nav-btn">Book Consultation</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tel:3213582026" class="nav-phone">📞 321-358-2026</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. STREAMLINED HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-layout">
+      <div>
+        <div class="eyebrow">Greater Orlando Home Concierge</div>
+        <p class="hero-motto">Clean spaces, beautiful homes, Happier lives.</p>
+        <h1 class="hero-heading">Elevated Care for the Home You Love</h1>
+        <p class="hero-lead">
+          Paris Team Hibiscus brings tailored residential cleaning, refined interior decorating assistance, and attentive in-home meal preparation directly to your doorstep across Central Florida.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn-primary">Request a Consultation</a>
+          <a href="#services" class="btn-outline">Explore Services</a>
+        </div>
+
+        <div class="hero-pillars">
+          <div class="pillar-item">
+            <span>01 • Care</span>
+            <strong>Residential Cleaning</strong>
+          </div>
+          <div class="pillar-item">
+            <span>02 • Style</span>
+            <strong>Interior Decorating</strong>
+          </div>
+          <div class="pillar-item">
+            <span>03 • Nourish</span>
+            <strong>In-Home Food Prep</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-frame">
+          <img src="IMG_0125C.png" alt="Paris Team Hibiscus styled living room, spotless kitchen, and serene bedroom">
+        </div>
+        <div class="hero-caption-card">
+          <div>
+            <strong>Signature Three-Pillar Home Care</strong>
+            <span>Spotless surfaces, curated styling &amp; fresh in-home prep</span>
+          </div>
+          <a href="#gallery" style="color: var(--sky-blue); font-weight: 700; font-size: 0.85rem; white-space: nowrap;">View Work →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE TABBED SERVICES SECTION -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-top">
+        <div class="eyebrow" style="justify-content: center;">What We Do</div>
+        <h2 class="section-heading">Three Core Services, One Seamless Standard</h2>
+        <p class="section-desc">
+          Select a service below to explore how our team supports your home and daily routine.
+        </p>
+      </div>
+
+      <div class="service-tabs" role="tablist">
+        <button class="service-tab active" role="tab" aria-selected="true" data-target="panel-cleaning">Residential Cleaning</button>
+        <button class="service-tab" role="tab" aria-selected="false" data-target="panel-decorating">Interior Decorating</button>
+        <button class="service-tab" role="tab" aria-selected="false" data-target="panel-food">In-Home Meal Prep</button>
+      </div>
+
+      <!-- Tab 1: Cleaning -->
+      <div class="service-panel active" id="panel-cleaning">
+        <div class="service-panel-media">
+          <img src="IMG_4950.png" alt="Spotless marble kitchen island and polished appliances">
+        </div>
+        <div class="service-panel-body">
+          <span class="service-num">Service 01 • Spotless Sanctuary</span>
+          <h3>Residential Cleaning Services</h3>
+          <p>
+            Walk into a calm, sanitized, and orderly home. We handle recurring upkeep and detailed surface care so you can reclaim your time and unwind effortlessly.
+          </p>
+          <ul class="clean-checklist">
+            <li>Kitchen countertops, sinks, stovetops &amp; exterior appliance polishing</li>
+            <li>Living areas, bedrooms &amp; hallways dusted, vacuumed &amp; mopped</li>
+            <li>Bathroom sanitization, glass mirrors &amp; chrome fixture detailing</li>
+            <li>Thoughtful resetting of pillows, throws &amp; high-touch surfaces</li>
+          </ul>
+          <div>
+            <a href="#contact" class="btn-primary" data-preselect="Residential Cleaning Services">Schedule Cleaning</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Interior Decorating -->
+      <div class="service-panel" id="panel-decorating">
+        <div class="service-panel-media">
+          <img src="IMG_1946.png" alt="Warm, thoughtfully styled living room interior">
+        </div>
+        <div class="service-panel-body">
+          <span class="service-num">Service 02 • Curated Aesthetics</span>
+          <h3>Interior Decorating Assistance</h3>
+          <p>
+            Transform everyday rooms into cohesive, welcoming spaces. We assist with spatial layout, color harmony, and accent styling using new or existing pieces.
+          </p>
+          <ul class="clean-checklist">
+            <li>Furniture arrangement &amp; balanced room flow optimization</li>
+            <li>Accent pillows, throws, drapery &amp; area rug coordination</li>
+            <li>Wall art placement, botanical centerpieces &amp; tabletop styling</li>
+            <li>Cohesive color palette refreshes tailored to your taste</li>
+          </ul>
+          <div>
+            <a href="#contact" class="btn-primary" data-preselect="Interior Decorating Assistance">Schedule Decorating</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: In-Home Meal Prep -->
+      <div class="service-panel" id="panel-food">
+        <div class="service-panel-media">
+          <img src="IMG_5887.png" alt="Fresh seafood and produce prepped in client kitchen">
+        </div>
+        <div class="service-panel-body">
+          <span class="service-num">Service 03 • Effortless Nourishment</span>
+          <h3>In-Home Meal Preparation Assistance</h3>
+          <p>
+            Save hours in the kitchen while enjoying flavorful, home-cooked meals. Working directly in your kitchen, we wash, season, and prepare your client-provided groceries with care.
+          </p>
+          <ul class="clean-checklist">
+            <li>Cleaning, trimming &amp; prepping client-provided meats, seafood &amp; produce</li>
+            <li>Custom seasoning, marinating &amp; portioning for daily meals</li>
+            <li>Organized container labeling for stress-free weeknight cooking</li>
+            <li>Complete kitchen cleanup and sanitization when finished</li>
+          </ul>
+          <div>
+            <a href="#contact" class="btn-primary" data-preselect="In-Home Meal Preparation Assistance">Schedule Meal Prep</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UNIFIED ABOUT, MISSION & VISION -->
+  <section class="section philosophy-section" id="about">
+    <div class="container">
+      <div class="about-split">
+        <div class="card-frame">
+          <img src="IMG_3532.png" alt="Paris Logo">
+          
+        </div>
+
+        <div class="about-copy">
+          <div class="eyebrow">Our Story &amp; Promise</div>
+          <h3>Thoughtful Hospitality for Every Corner of Your Home</h3>
+          <p>
+            <strong>Paris Team Hibiscus</strong> was built on a clear conviction: a clean, harmonious home and nourishing meals are the foundation of a joyful life. We pair meticulous attention to detail with genuine warmth and discretion.
+          </p>
+          <p>
+            Whether maintaining your household, refreshing a living space, or seasoning and prepping your fresh groceries in your own kitchen, we treat your home with complete respect.
+          </p>
+        </div>
+      </div>
+
+      <div class="mv-row">
+        <div class="mv-box">
+          <h4>Our Vision</h4>
+          <p>
+            "To enhance everyday living by helping “Residential cleaning services, interior decorating assistance, and in-home meal preparation assistance, including seasoning and preparation of client-provided food for vibrant health and lasting happiness."
+          </p>
+        </div>
+        <div class="mv-box mission">
+          <h4>Our Mission</h4>
+          <p>
+            "To support customer well-being by providing cleaning services, interior decorating services and in-home meal preparation assistance, including seasoning and preparation of client-provided food.”promoting clean, attractive living spaces—fulfilling their physical and emotional needs for a healthier, happier life."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CURATED PORTFOLIO GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-top">
+        <div class="eyebrow" style="justify-content: center;">Portfolio</div>
+        <h2 class="section-heading">Recent Home &amp; Kitchen Highlights</h2>
+        <p class="section-desc">
+          Filter by specialty or click any image to inspect details up close.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-pill active" data-filter="all">All Work</button>
+        <button class="filter-pill" data-filter="cleaning">Cleaning</button>
+        <button class="filter-pill" data-filter="decorating">Decorating</button>
+        <button class="filter-pill" data-filter="food">Food Prep</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <div class="portfolio-card" data-category="cleaning" data-title="Spotless Kitchen &amp; Polished Island">
+          <img src="IMG_4950.png" alt="Spotless kitchen with polished countertops">
+          <div class="portfolio-meta">
+            <span>Cleaning</span>
+            <h4>Spotless Kitchen &amp; Polished Island</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-card" data-category="decorating" data-title="Signature Hibiscus Room Styling">
+          <img src="IMG_0125C.png" alt="Hibiscus-inspired living, kitchen, and bedroom styling">
+          <div class="portfolio-meta">
+            <span>Decorating</span>
+            <h4>Signature Hibiscus Room Styling</h4>
+          </div>
+        </div>
+
+        <div class="portfolio-card" data-category="food" data-title="In-Home Seafood Cleaning &amp; Seasoning">
+          <img src="IMG_5887.png" alt="Fresh shrimp and red snapper prepped in client kitchen">
+          <div class="portfolio-meta">
+            <span>Food Prep</span>
+            <h4>In-Home Seafood Cleaning &amp; Seasoning</h4>
+          </div>
+        </div>
+
+   
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-bar">
+        <strong id="lightboxCaption" style="color: var(--navy);"></strong>
+        <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. STREAMLINED CONTACT & SERVICE AREA -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-wrapper">
+      <aside class="contact-aside">
+        <h3>Get in Touch</h3>
+        <p>Reach out directly by phone or email, or send a quick request using our streamlined booking form.</p>
+
+        <div class="direct-links">
+          <a href="tel:3213582026" class="direct-link">
+            <div class="direct-icon">📞</div>
+            <div>
+              <small>Primary Line</small>
+              <strong>321-358-2026</strong>
+            </div>
+          </a>
+          <a href="tel:4073078490" class="direct-link">
+            <div class="direct-icon">📞</div>
+            <div>
+              <small>Direct Office</small>
+              <strong>407-307-8490 / 407-692-5293</strong>
+            </div>
+          </a>
+          <a href="mailto:teamhibiscus7@gmail.com" class="direct-link">
+            <div class="direct-icon">✉️</div>
+            <div>
+              <small>Email</small>
+              <strong>teamhibiscus7@gmail.com</strong>
+            </div>
+          </a>
+        </div>
+
+        <small style="text-transform: uppercase; letter-spacing: 1.5px; color: #93C5FD; font-weight: 700;">Central Florida Service Area</small>
+        <ul class="cities-grid">
+          <li>Orlando</li>
+          <li>Winter Park</li>
+          <li>Apopka</li>
+          <li>Ocoee</li>
+          <li>Maitland</li>
+          <li>Eatonville</li>
+          <li>Winter Garden</li>
+          <li>Oakland</li>
+        </ul>
+      </aside>
+
+      <div class="booking-card">
+        <h3>Quick Service Request</h3>
+        <p>Tap a service below and enter your details—we’ll respond promptly.</p>
+
+        <form id="inquiryForm">
+          <div class="field">
+            <label>1. Select Service *</label>
+            <div class="service-selector" id="serviceSelector">
+              <button type="button" class="service-chip-btn selected" data-value="Residential Cleaning Services">Residential Cleaning</button>
+              <button type="button" class="service-chip-btn" data-value="Interior Decorating Assistance">Interior Decorating</button>
+              <button type="button" class="service-chip-btn" data-value="In-Home Meal Preparation Assistance">In-Home Meal Prep</button>
+              <button type="button" class="service-chip-btn" data-value="Multiple Services Bundle">Multi-Service Bundle</button>
+            </div>
+            <input type="hidden" id="serviceType" name="serviceType" value="Residential Cleaning Services">
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" class="input" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" class="input" placeholder="(321) 000-0000" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" class="input" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="city">City *</label>
+              <select id="city" class="input" required>
+                <option value="">Choose your city...</option>
+                <option value="Orlando">Orlando</option>
+                <option value="Winter Park">Winter Park</option>
+                <option value="Apopka">Apopka</option>
+                <option value="Ocoee">Ocoee</option>
+                <option value="Maitland">Maitland</option>
+                <option value="Eatonville">Eatonville</option>
+                <option value="Winter Garden">Winter Garden</option>
+                <option value="Oakland">Oakland</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Notes or Preferred Schedule *</label>
+            <textarea id="message" class="input" placeholder="Tell us about your home size, decorating vision, or meal prep goals..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Submit Service Inquiry</button>
+          <div class="status-banner" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-script">Clean spaces, beautiful homes, Happier lives.</div>
+          <p style="font-size: 0.86rem; color: #CBD5E1;">Paris Team Hibiscus • 321-358-2026 • teamhibiscus7@gmail.com</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About &amp; Vision</a>
+          <a href="#gallery">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="year"></span> Paris Team Hibiscus. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    // Interactive Service Tabs
+    const tabs = document.querySelectorAll('.service-tab');
+    const panels = document.querySelectorAll('.service-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(p => p.classList.remove('active'));
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+
+    // Pre-select service chip when clicking "Schedule ..." inside a tab
+    const serviceChips = document.querySelectorAll('.service-chip-btn');
+    const serviceInput = document.getElementById('serviceType');
+
+    function selectServiceValue(val) {
+      serviceInput.value = val;
+      serviceChips.forEach(chip => {
+        chip.classList.toggle('selected', chip.dataset.value === val);
+      });
+    }
+
+    serviceChips.forEach(chip => {
+      chip.addEventListener('click', () => selectServiceValue(chip.dataset.value));
+    });
+
+    document.querySelectorAll('[data-preselect]').forEach(btn => {
+      btn.addEventListener('click', () => selectServiceValue(btn.dataset.preselect));
+    });
+
+    // Portfolio Filter
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const filter = pill.dataset.filter;
+        portfolioCards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Lightbox Preview
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    portfolioCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = card.dataset.title;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // Streamlined Inquiry Form Submission
+    const inquiryForm = document.getElementById('inquiryForm');
+    const formStatus = document.getElementById('formStatus');
+
+    inquiryForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const city = document.getElementById('city').value;
+      const serviceType = serviceInput.value;
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Service Inquiry: ${serviceType} (${city}) - ${fullName}`);
+      const body = encodeURIComponent(
+        `Hello Paris Team Hibiscus,\n\n` +
+        `Service Requested: ${serviceType}\n` +
+        `Name: ${fullName}\n` +
+        `Phone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `City: ${city}\n\n` +
+        `Details:\n${message}`
+      );
+
+      formStatus.style.display = 'block';
+      formStatus.innerHTML = `Thank you, <strong>${fullName}</strong>! Your <strong>${serviceType}</strong> request for <strong>${city}</strong> is ready to send to <strong>teamhibiscus7@gmail.com</strong>.`;
+      window.location.href = `mailto:teamhibiscus7@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
